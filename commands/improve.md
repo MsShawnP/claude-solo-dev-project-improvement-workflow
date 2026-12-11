@@ -134,7 +134,7 @@ specialized reviewers — they go deeper than the checks above.
    and OWASP top 10 risks. If the project handles user data, API
    keys, or any external input, this matters.
 
-2. **Code quality review:** Run /ce:review on the project. This
+2. **Code quality review:** Run /ce-code-review on the project. This
    uses multiple specialized reviewers (correctness, maintainability,
    testing, performance, and more) to find issues the manual audit
    missed. It produces structured findings with confidence ratings.
