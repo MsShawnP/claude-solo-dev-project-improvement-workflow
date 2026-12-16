@@ -47,11 +47,19 @@ If `tests/` exists, also create `tests/CLAUDE.md` from `tests-CLAUDE.md` templat
 
 Ask: "Stage and commit these new workflow files? (y/n)"
 
-On yes:
+On yes, stage only the files Step 4 actually created or replaced. Do
+not list skipped files, or `src/CLAUDE.md` / `tests/CLAUDE.md` when no
+template existed for them: `git add` stops with "pathspec did not
+match" on any path that isn't there, and nothing gets committed.
+
 ```
-git add CLAUDE.md PLAN.md HANDOFF.md DECISIONS.md FAILURES.md src/CLAUDE.md tests/CLAUDE.md
+git add <each file created in Step 4>
 git commit -m "chore: add solo-dev workflow files via /add-workflow"
 ```
+
+If `.gitignore` ignores one of the files (some repos ignore
+`CLAUDE.md`), `git add` refuses it. Leave it out and say so in the
+summary; don't force-add it.
 
 ## Step 6 — Final summary and next step
 
