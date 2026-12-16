@@ -56,7 +56,8 @@ On yes:
 
 1. Run `git check-ignore -- <paths from the Step 4 list>`. Drop every
    path it prints (some repos ignore `CLAUDE.md`); don't force-add
-   them. Name them in the summary.
+   them. Name them in the summary. Exit code 1 with no output means
+   none are ignored; that is not an error.
 2. If no paths remain, skip the commit and say why.
 3. Stage the remaining paths in one command and commit:
 
