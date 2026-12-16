@@ -45,7 +45,7 @@ Copy-Item .\commands\add-workflow.md $env:USERPROFILE\.claude\commands\add-workf
 `/improve` uses these for its automated review passes. The workflow still
 runs without them — it just skips those reviews.
 
-- **compound-engineering plugin** — provides `/ce:review` (multi-reviewer code quality)
+- **compound-engineering plugin** — provides `/ce-code-review` (multi-reviewer code quality)
 - **gstack** — provides `/qa` (browser testing) and `/security-review`
 
 ```
@@ -77,7 +77,7 @@ You run /improve on a project
     │   └─ /add-workflow adds them from templates/
     │
     ├─ Audit: manual + automated reviews
-    │   ├─ /ce:review (code quality)
+    │   ├─ /ce-code-review (code quality)
     │   ├─ /security-review (vulnerabilities)
     │   └─ data-science reviewer (if applicable)
     │
