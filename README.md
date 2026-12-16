@@ -26,10 +26,12 @@ prioritized findings, and guided fixes.
 
 ## Quick start
 
-Option A — run the installer (backs up existing files before overwriting):
+Option A — run the installer (skips commands you already have; `-Force`
+backs them up, then overwrites):
 
 ```powershell
 .\install.ps1          # install to ~/.claude/commands/
+.\install.ps1 -Force   # back up and replace existing commands
 .\install.ps1 -DryRun  # preview without changes
 ```
 
@@ -46,7 +48,9 @@ Copy-Item .\commands\add-workflow.md $env:USERPROFILE\.claude\commands\add-workf
 runs without them — it just skips those reviews.
 
 - **compound-engineering plugin** — provides `/ce-code-review` (multi-reviewer code quality)
-- **gstack** — provides `/qa` (browser testing) and `/security-review`
+- **gstack** — provides `/qa` (browser testing)
+
+`/security-review` is built into Claude Code; no plugin needed.
 
 ```
 /plugin install github.com/EveryInc/compound-engineering-plugin
