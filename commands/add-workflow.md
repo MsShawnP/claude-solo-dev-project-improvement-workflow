@@ -43,15 +43,34 @@ Copy from the first location that exists:
 If `src/` exists, also create `src/CLAUDE.md` from `src-CLAUDE.md` template (if available).
 If `tests/` exists, also create `tests/CLAUDE.md` from `tests-CLAUDE.md` template (if available).
 
+Keep a list of every file you wrote in this step, created or
+overwritten (not backup copies). Steps 5 and 6 use this list.
+
 ## Step 5 — Commit (if user wants)
+
+If Step 4 wrote no files, skip this step and say so in the summary.
 
 Ask: "Stage and commit these new workflow files? (y/n)"
 
 On yes:
+
+1. Run `git check-ignore -- <paths from the Step 4 list>`. Drop every
+   path it prints (some repos ignore `CLAUDE.md`); don't force-add
+   them. Name them in the summary. Exit code 1 with no output means
+   none are ignored; that is not an error.
+2. If no paths remain, skip the commit and say why.
+3. Stage the remaining paths in one command and commit:
+
 ```
-git add CLAUDE.md PLAN.md HANDOFF.md DECISIONS.md FAILURES.md src/CLAUDE.md tests/CLAUDE.md
+git add -- <remaining paths from the Step 4 list>
 git commit -m "chore: add solo-dev workflow files via /add-workflow"
 ```
+
+Name only files Step 4 wrote. Never use `git add -A` or `git add .`,
+and never list skipped files or `src/CLAUDE.md` / `tests/CLAUDE.md`
+when no template existed for them: `git add` stops with "pathspec did
+not match" on any path that isn't there, and an ignored path makes it
+exit 1. Either way the commit doesn't happen.
 
 ## Step 6 — Final summary and next step
 

@@ -7,44 +7,53 @@ session. For session-by-session state, see HANDOFF.md.
 
 ## Goal
 
-[One sentence — what "done" looks like for this arc.]
+Improvement pass (2026-12-16): the two slash commands and the README
+say what the tools actually do, and /add-workflow's commit step works.
 
 ## Why this arc, why now
 
-[One or two sentences. The reason matters when you come back in three
-weeks and wonder why this was the priority.]
+Batch /improve run on 2026-12-16; the 2026-10-01 audit's next review
+(2026-12-30) was close. PR #1 (2026-12-11) fixed /ce:review in
+improve.md only, and the sibling claude-solo-dev-workflow package
+renamed its stale /ce:* references the same day, so the README here
+lagged both.
 
 ## Business question this arc answers
 
-[One sentence. Direct connection to the project-level business question
-in CLAUDE.md.]
+Can the owner run /improve and /add-workflow on any repo without a
+command failing or pointing at a tool that no longer exists?
 
 ## Tasks
 
-Work in vertical slices — one section/feature end-to-end before moving
-to the next. Visualizations get reviewed in their own slice, not
-deferred to a polish phase.
-
-- [ ] Specific, scoped, actionable
-- [ ] Each one is a thing Claude Code could plausibly finish in one
-      session
-- [ ] If a task feels too big, break it down before adding it
-- [x] Completed items stay struck or checked, so the trail is visible
+- [x] README: /ce:review -> /ce-code-review (matches the sibling package)
+- [x] README: describe install.ps1 accurately (skips existing commands
+      unless -Force); /security-review is built into Claude Code
+- [x] /add-workflow Step 5: stage only files Step 4 wrote; drop ignored
+      paths with git check-ignore; skip an empty commit
+- [x] Add HANDOFF.md, DECISIONS.md, FAILURES.md (from templates/)
+- [x] Code review (ce-code-review, report-only) and fix its findings
 
 ## Out of scope for this arc
 
-- Things explicitly NOT being done in this round
-- Captures the decisions about what to defer
-- Prevents scope creep mid-session
+- improve.md Step 3g still names a data-science-reviewer agent that is
+  not installed. improve.md is identical here, in the sibling package
+  and in ~/.claude; change it in both repos together.
+- Syncing templates/CLAUDE.md with the sibling's newer copy: the
+  sibling says "work on main by default", which conflicts with the
+  owner's worktree rule (see DECISIONS 2026-12-16).
+- Tracking CLAUDE.md (gitignored on a public repo): owner call.
+- The sibling's add-workflow.md has the same `git add` pathspec bug;
+  fix it in that repo.
+- A retained test for install.ps1 (no CI here; parse check run by hand).
 
 ## Definition of done for this arc
 
-- [ ] Specific, verifiable conditions
-- [ ] Not "the prose is better" — "every section's executive summary
-      has been reviewed and either approved or marked for domain
-      insertion"
-- [ ] When all of these are checked, the arc is done and a new PLAN.md
-      arc gets defined
+- [x] No `/ce:review` left in tracked files (`git grep ce:review` empty
+      outside PLAN.md history)
+- [x] README Quick start matches install.ps1's -Force/-DryRun behaviour
+- [x] /add-workflow Step 5 never names a missing or ignored path; repro
+      in a scratch repo exits 0
+- [x] install.ps1 parses on Windows PowerShell 5.1 with 0 errors
 
 ---
 
@@ -76,3 +85,10 @@ check again.
 - **Verified OK:** All 13 tracked files read. gitleaks history scan (5 commits) found no leaks; pre-commit gitleaks hook installed; .gitignore covers .env, keys, credentials, secrets. No large files; no branches unmerged against origin/master (on master at 3e94889, 0 ahead/0 behind). commands/improve.md matches the installed copy and the sibling package; templates PLAN/DECISIONS/FAILURES/HANDOFF match the sibling apart from line endings. README covers what/how/stack. Tests: no suite; PS 5.1 parse smoke check on install.ps1 FAILED (3 errors), -DryRun failed the same way (0 passed, 1 failed). Skipped: `pre-commit run --all-files` and a real install.ps1 run (writes outside repo); no DB tests apply (ports 5432-5434, 15432-15433 clear). Deep reviews: security and code-quality done manually (/security-review had no pending branch changes; /ce:review no longer exists); no data-correctness review (repo computes no numbers). Step 2 interview skipped (batch rule 5).
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-30
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (batch /improve run, no interview)
+- **What was reviewed:** README, commands/improve.md, commands/add-workflow.md, install.ps1, templates, git hygiene, secrets (gitleaks history + tree), ce-code-review on the branch diff
+- **What was fixed:** README /ce:review -> /ce-code-review; README installer and /security-review wording; /add-workflow Step 5 stages only files it wrote, drops ignored paths, skips empty commits; added HANDOFF/DECISIONS/FAILURES. Already fixed before this pass: install.ps1 PS 5.1 parse (2213e6c), improve.md /ce-code-review (c64fd61, PR #1).
+- **Deferred:** improve.md data-science-reviewer reference (change with the sibling); templates/CLAUDE.md sync (doctrine conflict); tracking CLAUDE.md (owner); sibling add-workflow.md pathspec bug (other repo)
+- **Next review:** 2027-01-13
