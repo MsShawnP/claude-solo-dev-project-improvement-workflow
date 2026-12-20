@@ -42,3 +42,8 @@ Each entry:
 - **Why:** The old step named seven fixed paths; two are never created from this repo's templates, so `git add` failed with "pathspec did not match" and committed nothing. Code review then found that an explicitly named ignored path makes `git add` exit 1. Step 4 now keeps a list of files it wrote; Step 5 drops ignored ones and stages the rest in one command.
 - **Scope:** commands/add-workflow.md Steps 4-5
 - **Do not:** replace the explicit paths with `git add -A` or `git add .`; that would sweep unrelated work into the workflow commit.
+
+### 2026-12-20 — improve.md Step 3g names an installed reviewer
+
+- **Decision:** Step 3g's data review spawns a general-purpose reviewer subagent with the checklist, instead of the uninstalled data-science-reviewer agent. Changed in claude-solo-dev-workflow in the same pass (its PR #9), so the two copies still match.
+- **Why:** OPEN-ITEMS #43 (2026-12-20). The old step was skipped silently on every run.

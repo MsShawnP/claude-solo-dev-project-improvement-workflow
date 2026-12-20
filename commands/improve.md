@@ -141,9 +141,9 @@ specialized reviewers — they go deeper than the checks above.
 
 3. **Data and analysis review (if applicable):** If the project does
    any math, calculations, data transformations, statistical analysis,
-   aggregations, or metric definitions, run the data-science-reviewer
-   agent (from v2-phase-gated-agent-workflow if available). This
-   checks for:
+   aggregations, or metric definitions, spawn a reviewer subagent
+   (the Agent tool, general-purpose) and give it this checklist and
+   the files that compute the numbers. It checks for:
    - **Calculation correctness:** Are formulas right? Do totals add
      up? Are percentages computed from the right base?
    - **Join integrity:** When combining data sources, are rows being
