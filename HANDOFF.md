@@ -35,3 +35,15 @@ Local commits only; not pushed, not merged.
 **Next:** Port the add-workflow Step 5 fix to claude-solo-dev-workflow (same pathspec bug there and in ~/.claude/commands/add-workflow.md); then change improve.md Step 3g in both repos together.
 
 ---
+
+## 2026-12-20 18:51
+
+**What changed:** improve.md Step 3g names a general-purpose reviewer subagent (PR #3, 5e0bf63)
+
+**Why:** OPEN-ITEMS #43: the data-science-reviewer it named is not installed, so the step was skipped silently. Changed with claude-solo-dev-workflow#9.
+
+**State:** Both packages' improve.md match. Installed copy unchanged.
+
+**Next:** Shawn runs /update-workflow (OPEN-ITEMS #28).
+
+---
